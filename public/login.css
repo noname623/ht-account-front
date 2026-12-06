@@ -1,0 +1,15 @@
+* {box-sizing:border-box}
+:root {font-family:"Segoe UI",system-ui,sans-serif;color:#142b49;background:#f2f7fe;line-height:1.5}
+body {margin:0}
+main {display:grid;place-items:center;min-height:100dvh;padding:18px;background:radial-gradient(ellipse at 25% 35%,#cce8ff,transparent 58%),#f2f7fe}
+.login-card {display:grid;gap:8px;width:min(100%,410px);padding:28px;background:#fff;border:1px solid #d7e5f5;border-radius:13px;box-shadow:0 6px 24px #153c7510}
+.brand {display:flex;align-items:center;gap:11px;margin-bottom:8px;font-size:17px}
+.brand span {display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#d6ecff;color:#0c4e9a;font-weight:800}
+h1 {margin:0 0 7px;font-size:30px;line-height:1.14;letter-spacing:-.04em}
+label {font-size:14px;color:#395575}
+input,button {font:inherit;border-radius:8px}
+input {background:#fff;color:#203a57;border:1px solid #c3d6ec;padding:8px 10px;margin-bottom:6px;min-width:0}
+input:focus-visible,button:focus-visible {outline:3px solid #3888e8;outline-offset:2px}
+button {margin-top:5px;padding:9px 16px;border:1px solid #155dbc;background:#155dbc;color:#fff;font-weight:600;cursor:pointer}
+button:hover {background:#10478f}
+.error {margin:0 0 5px;padding:8px 10px;background:#fff0eb;color:#802e23;border-radius:7px;font-size:14px}

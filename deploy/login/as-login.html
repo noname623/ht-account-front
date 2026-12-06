@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход в личный кабинет</title>
+  <link rel="stylesheet" href="/login.css">
+</head>
+<body>
+  <main>
+    <form class="login-card" th:action="@{/as-login}" method="post">
+      <div class="brand"><span aria-hidden="true">К</span><strong>Личный кабинет</strong></div>
+      <h1>Вход в систему</h1>
+      <p class="error" role="alert" th:if="${param.error}">Неверное имя пользователя или пароль.</p>
+      <label for="username">Имя пользователя</label>
+      <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+      <label for="password">Пароль</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Войти</button>
+    </form>
+  </main>
+</body>
+</html>

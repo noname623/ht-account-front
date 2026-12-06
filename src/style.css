@@ -1,0 +1,94 @@
+* {box-sizing:border-box}
+:root {font-family:"Segoe UI",system-ui,sans-serif;color:#142b49;background:#f2f7fe;line-height:1.5;font-synthesis:none}
+body {margin:0}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+button:disabled {opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {outline:3px solid #3888e8;outline-offset:3px}
+.workspace {display:grid;grid-template-columns:255px minmax(0,1fr);min-height:100vh}
+aside {background:#102c51;color:#f5faff;display:flex;flex-direction:column;gap:12px;padding:26px 18px;position:sticky;top:0;height:100dvh}
+.brand {display:flex;align-items:center;gap:11px;font-size:17px}
+.brand-icon {display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:9px;background:#d6ecff;color:#0c4e9a;font-weight:800;font-size:14px;line-height:1}
+nav {display:grid;gap:5px;margin-top:27px}
+nav button,.logout {background:transparent;border:0;color:#d9e8fb;text-align:left;border-radius:8px;padding:10px 12px}
+nav button {display:flex;gap:12px;align-items:center}
+nav button span {width:17px;font-size:18px}
+nav button.active,nav button:hover,.logout:hover {background:#214977;color:#fff}
+.profile {margin-top:auto;display:flex;gap:10px;align-items:center;overflow-wrap:anywhere;border-top:1px solid #325375;padding:20px 2px 0}
+.profile strong,.profile small {display:block}
+.profile small {color:#b9d1ee}
+.avatar {display:grid;place-items:center;background:#28609e;border-radius:50%;height:34px;min-width:34px}
+main {padding:36px clamp(20px,4vw,60px);max-width:1400px;width:100%;margin:0 auto}
+.page-header {display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px;padding:24px 28px;border:1px solid #d5e6f9;border-radius:16px;background:linear-gradient(112deg,#e1f1ff,#f8fbff 80%)}
+.date {margin:7px 0 0;color:#536a84;font-size:14px}
+h1 {font-size:clamp(28px,4vw,43px);line-height:1.14;letter-spacing:-.04em;margin:4px 0 0}
+h2 {margin:0;font-size:23px}
+.primary {background:#155dbc;color:#fff;padding:9px 16px;border:1px solid #155dbc;border-radius:8px;font-weight:600}
+.primary:hover {background:#10478f}
+.card {border:1px solid #d7e5f5;border-radius:13px;background:#fff;box-shadow:0 6px 24px #153c7510}
+.filters {display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input,select,textarea {background:#fff;color:#203a57;border:1px solid #c3d6ec;border-radius:7px;padding:8px 10px;min-width:0}
+.filters input {flex:1;min-width:185px}
+.period-filters {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.period-filter {padding:14px 16px;display:grid;gap:6px;min-width:0;text-align:left;background:#fff;color:#33567c;border:1px solid #d7e5f5;border-radius:12px}
+.period-filter strong {font-size:25px;line-height:1.15;color:#142b49}
+.period-filter:hover {background:#f1f8ff}
+.period-filter[aria-pressed=true] {border-color:#6ea9ed;background:#e4f2ff;color:#174e94;box-shadow:inset 0 0 0 1px #6ea9ed}
+.badge.status-created {background:#dbf0ff;color:#075895}
+.badge.status-rejected {background:#fce8e7;color:#9e342b}
+.badge.status-completed {background:#e5efdf;color:#2d5a39}
+tbody tr:hover {background:#f4f9ff}
+.table-scroll {overflow:auto;border-radius:13px}
+table {border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+td,th {padding:14px 15px;vertical-align:top}
+th {background:#eaf3ff;color:#33567c;font-size:13px;white-space:nowrap}
+tr + tr,tbody tr:first-child {border-top:1px solid #e4edf9}
+td {overflow-wrap:anywhere}
+.secondary {display:block;color:#536a84;font-size:13px;margin-top:3px}
+.actions {min-width:120px}
+.quiet {border:0;background:transparent;color:#1456ac;padding:3px 6px;font-weight:600;border-radius:5px;text-align:left}
+.quiet:hover {background:#ecf5ff}
+.badge {display:inline-block;background:#e9f2fe;padding:2px 8px;border-radius:5px;color:#2d527d;font-size:12px}
+.badge.green {background:#e5efdf;color:#2d5a39}
+.badge.orange {background:#faeddd;color:#784d26}
+.empty {text-align:center;padding:44px 20px;margin:0;color:#536a84}
+.inbox {list-style:none;padding:0;margin:0}
+.inbox li {display:flex;justify-content:space-between;align-items:start;gap:12px;padding:18px}
+.inbox li + li {border-top:1px solid #e4edf9}
+.inbox p {margin:4px 0}
+.inbox small {display:block;color:#536a84}
+.inbox .badge {margin-left:8px}
+.error {background:#fff0eb;color:#802e23;border-radius:7px;padding:9px 12px;margin:0 0 14px;display:flex;gap:8px;justify-content:space-between;align-items:center}
+.login,.shade {display:grid;place-items:center;min-height:100dvh;padding:18px}
+.login {background:radial-gradient(ellipse at 25% 35%,#cce8ff,transparent 58%),#f2f7fe}
+.login-card {width:min(100%,410px);padding:28px;display:grid;gap:15px}
+.login-card h1 {font-size:30px}
+label {display:grid;gap:4px;font-size:14px;color:#395575}
+.shade {position:fixed;inset:0;background:#102c5185;z-index:5}
+.dialog {width:min(100%,680px);max-height:90dvh;overflow:auto;padding:21px}
+.confirm-dialog {width:min(calc(100% - 32px),440px);padding:24px;color:inherit}
+.confirm-dialog::backdrop {background:#102c5185}
+.confirm-dialog p {margin:9px 0 20px;color:#536a84}
+.confirm-actions {display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.secondary-button {background:#fff;color:#1456ac;padding:9px 16px;border:1px solid #c3d6ec;border-radius:8px;font-weight:600}
+.secondary-button:hover {background:#ecf5ff}
+.primary.danger {background:#a5342e;border-color:#a5342e}
+.primary.danger:hover {background:#8c2924}
+.dialog header {display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.dialog form,.form-grid {display:grid;gap:12px}
+.form-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.dialog form .primary {justify-self:start;margin-top:4px}
+.document {background:#f5f9ff;border:1px solid #dce8f8;border-radius:8px;padding:14px 20px;margin-bottom:12px}
+@media (max-width:760px) {
+  .workspace {display:block}
+  aside {height:auto;position:static;padding:13px 15px;gap:8px}
+  nav {display:flex;flex-wrap:wrap;margin-top:0}
+  nav button {flex:none}
+  .profile {padding-top:8px}
+  .logout {align-self:flex-start;padding:4px}
+  main {padding:20px 14px}
+  .page-header {align-items:start;flex-wrap:wrap;padding:16px 18px}
+  .period-filters {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .period-filter {padding:11px 12px}
+}
+@media (max-width:420px) {.form-grid:not(.dates) {grid-template-columns:1fr}}
