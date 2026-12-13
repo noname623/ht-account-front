@@ -215,7 +215,7 @@ function App({oidc, localLogin, initialToken, bootError}) {
   const canEditStaff = session.editEmployees;
   const activeStaff = staff.filter(employee => employee.active !== false);
   const kind = periodSections[page];
-  const createKinds = kind && canWrite(kind) ? [kind] : [];
+  const createKinds = kind && (session.hrCreate || canWrite(kind)) ? [kind] : [];
   const requestSection = kind === 'sickLeave' || kind === 'absence';
   const canRequest = requestSection && session.canRequest(kind);
   const createLabels = {vacation: 'Оформить отпуск', absence: 'Добавить отсутствие',
@@ -247,7 +247,7 @@ function App({oidc, localLogin, initialToken, bootError}) {
       perform(() => updateEmployee(token, row.id, body));
     } else if (kind === 'period') {
       const periodKind = row?.kind || fields.kind;
-      if (canWrite(periodKind)) {
+      if (canWrite(periodKind) || (!row && session.hrCreate)) {
         perform(() => savePeriod(token, periodKind, row?.id, fields));
       }
     } else if (kind === 'orderDetails' && session.canSign) {

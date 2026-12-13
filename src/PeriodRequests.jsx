@@ -38,9 +38,9 @@ export default function PeriodRequests({kind, token, submit, review, form, close
       closeForm(); refresh();
     });
   }
-  function decide(id, value) {
+  function decide(row, value) {
     perform(async () => {
-      await request(token, '/period-requests/' + id + '/decision/' + value, {method: 'POST'});
+      await request(token, '/period-requests/' + row.id + (row.manager_stage ? '/manager-decision/' : '/decision/') + value, {method: 'POST'});
       refresh();
     });
   }
@@ -70,13 +70,13 @@ export default function PeriodRequests({kind, token, submit, review, form, close
       <label>Дата окончания<input type="date" name="endDate" required={kind === 'absence'}/></label>
       {kind === 'absence' && <label className="request-wide">Примечание<textarea name="description" maxLength={1000}/></label>}
       <label className="request-wide request-upload">Подтверждающие документы<input type="file" name="documents" multiple required/></label>
-      <div className="request-actions"><button className="primary" disabled={busy || staff.length === 0}>Отправить в отдел кадров</button> <button type="button" disabled={busy} onClick={closeForm}>Отмена</button></div>
+      <div className="request-actions"><button className="primary" disabled={busy || staff.length === 0}>Отправить на согласование</button> <button type="button" disabled={busy} onClick={closeForm}>Отмена</button></div>
     </form>}
     {rows.length > 0 && <div className="request-list"><table><thead><tr>{['Сотрудник','Период','Статус','Документы и действия'].map(h => <th key={h}>{h}</th>)}</tr></thead>
       <tbody>{rows.map(r => <tr key={r.id}><td>{r.employee}</td><td>{r.start_date} — {r.end_date || 'открыт'}{r.description && <p>{r.description}</p>}</td>
-        <td><span className={"request-status " + r.decision}>{labels[r.decision]}</span></td><td><div className="request-row-actions">{documents[r.id] ? documents[r.id].map(f => <button key={f.id} onClick={() => download(f)}>{f.filename}</button>) :
+        <td><span className={"request-status " + r.decision}>{r.decision === 'pending' ? (r.manager_stage ? 'У руководителя' : 'В отделе кадров') : labels[r.decision]}</span></td><td><div className="request-row-actions">{documents[r.id] ? documents[r.id].map(f => <button key={f.id} onClick={() => download(f)}>{f.filename}</button>) :
           <button onClick={() => showDocuments(r.id)}>Документы</button>}
-          {review && r.decision === 'pending' && <><button className="approve-request" disabled={busy} onClick={() => decide(r.id,'approved')}>Согласовать</button>
-            <button className="reject-request" disabled={busy} onClick={() => decide(r.id,'rejected')}>Отклонить</button></>}</div></td></tr>)}</tbody></table></div>}
+          {(r.manager_stage ? r.my_review : review) && r.decision === 'pending' && <><button className="approve-request" disabled={busy} onClick={() => decide(r,'approved')}>Согласовать</button>
+            <button className="reject-request" disabled={busy} onClick={() => decide(r,'rejected')}>Отклонить</button></>}</div></td></tr>)}</tbody></table></div>}
   </section>;
 }
