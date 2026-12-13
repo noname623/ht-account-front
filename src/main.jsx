@@ -68,6 +68,7 @@ function App({oidc, localLogin, initialToken, bootError}) {
   const [positions, setPositions] = useState([]);
   const [error, setError] = useState(bootError || '');
   const [modal, setModal] = useState(null);
+  const [requestForm, setRequestForm] = useState(null);
   const [loading, setLoading] = useState(false);
   const [pending, setPending] = useState(false);
   const [revision, refresh] = useState(0);
@@ -215,6 +216,8 @@ function App({oidc, localLogin, initialToken, bootError}) {
   const activeStaff = staff.filter(employee => employee.active !== false);
   const kind = periodSections[page];
   const createKinds = kind && canWrite(kind) ? [kind] : [];
+  const requestSection = kind === 'sickLeave' || kind === 'absence';
+  const canRequest = requestSection && session.canRequest(kind);
   const createLabels = {vacation: 'Оформить отпуск', absence: 'Добавить отсутствие',
     sickLeave: 'Добавить больничный', businessTrip: 'Добавить командировку'};
   const staffVisible = staff.filter(employee => {
@@ -317,7 +320,7 @@ function App({oidc, localLogin, initialToken, bootError}) {
   return <div className="workspace">
     <aside><Brand/><nav aria-label="Разделы">{session.sections.map(section =>
       <button key={section} className={page === section ? 'active' : ''} aria-current={page === section ? 'page' : undefined}
-        onClick={() => {setPage(section);setError('');setModal(null);setPeriodFilter('all');if (page !== section) setRows([]);}}>
+        onClick={() => {setPage(section);setRequestForm(null);setError('');setModal(null);setPeriodFilter('all');if (page !== section) setRows([]);}}>
         <span aria-hidden="true">{glyphs[section]}</span>{captions[section]}</button>)}</nav>
       <div className="profile"><div className="avatar" aria-hidden="true">
         {session.fullName.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase()}</div>
@@ -327,12 +330,15 @@ function App({oidc, localLogin, initialToken, bootError}) {
     <main>
       <header className="page-header"><div><h1>{captions[page]}</h1>
         <p className="date">{new Intl.DateTimeFormat('ru-RU', {dateStyle: 'long', timeZone: 'Europe/Moscow'}).format(new Date())}</p></div>
-        {createKinds.length > 0 && activeStaff.length > 0 && <button className="primary"
-          onClick={() => openForm('period', null, createKinds)}>{createLabels[kind]}</button>}</header>
+        <div className="page-actions">{createKinds.length > 0 && activeStaff.length > 0 && <button className="primary"
+          onClick={() => openForm('period', null, createKinds)}>{createLabels[kind]}</button>}
+          {canRequest && requestForm !== kind && <button type="button" className="primary request-button"
+            onClick={() => setRequestForm(kind)}><span aria-hidden="true">+</span> Подать заявку</button>}
+        </div></header>
       {!modal && showError}
-      {['sickLeave','absence'].includes(kind) && (session.canRequest(kind) || session.canSign) &&
-        <PeriodRequests key={kind} kind={kind} token={token} submit={session.canRequest(kind)} review={session.canSign}
-          revision={revision} refresh={() => refresh(value => value + 1)}/>}
+      {requestSection && (canRequest || session.canSign) &&
+        <PeriodRequests key={kind} kind={kind} token={token} submit={canRequest} review={session.canSign}
+          form={canRequest && requestForm === kind} closeForm={() => setRequestForm(null)} revision={revision} refresh={() => refresh(value => value + 1)}/>}
       {page === 'employees' && <div className="filters">
         <input aria-label="Поиск сотрудников" placeholder="ФИО сотрудника" value={filter.query}
           onChange={event => setFilter({...filter, query: event.target.value})}/>

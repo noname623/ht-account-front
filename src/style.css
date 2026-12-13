@@ -92,3 +92,35 @@ label {display:grid;gap:4px;font-size:14px;color:#395575}
   .period-filter {padding:11px 12px}
 }
 @media (max-width:420px) {.form-grid:not(.dates) {grid-template-columns:1fr}}
+
+.page-actions {display:flex;flex-wrap:wrap;gap:10px}
+.page-actions:empty {display:none}
+.request-button {display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:9px 18px;font:inherit;font-weight:600;box-shadow:0 2px 5px #123e7026}
+.request-button span {display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#ffffff24;font-size:19px;line-height:1}
+.period-requests {min-width:0;margin:0 0 20px;overflow:hidden}
+.period-requests h2 {margin:0;padding:18px 22px;font-size:20px;line-height:1.35;border-bottom:1px solid #e1e9f2}
+.period-requests form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px 22px;max-width:760px}
+.period-requests label {display:grid;gap:7px;min-width:0;color:#354d69;font-size:14px;font-weight:600}
+.request-wide,.request-actions {grid-column:1/-1}
+.period-requests :is(input,textarea,select) {box-sizing:border-box;width:100%;min-width:0;padding:10px 12px;border:1px solid #b9cadc;border-radius:8px;color:#193752;background:white;font:inherit;font-weight:400}
+.period-requests textarea {min-height:64px;resize:vertical}
+.period-requests .request-upload input {padding:12px;background:#f5f9fe;border-style:dashed}
+.request-upload input::file-selector-button {margin-right:10px;border:1px solid #bfd2e8;border-radius:6px;padding:7px 10px;background:white;color:#174e86;cursor:pointer}
+.request-actions,.request-row-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.request-actions {padding-top:12px;border-top:1px solid #e3eaf2}
+.period-requests button:not(.primary) {padding:7px 12px;border:1px solid #c8d6e5;border-radius:7px;background:white;color:#28547b;font:inherit;font-size:14px}
+.period-requests button:not(.primary):hover {background:#eff5fb}
+.period-requests .request-row-actions .approve-request {background:#e8f5ed;color:#235d40;border-color:#bddac9}
+.period-requests .request-row-actions .reject-request {color:#963d48}
+.request-list {overflow-x:auto}
+.request-list table {width:100%;min-width:570px}
+.request-status {display:inline-block;padding:4px 9px;border-radius:6px;font-size:12px;background:#fff2d6;color:#80571b}
+.request-status.approved {background:#e6f4eb;color:#235f3e}
+.request-status.rejected {background:#fae9ec;color:#893a47}
+.period-requests [role=alert] {margin:12px 22px;color:#893a47}
+.period-requests :focus-visible,.request-button:focus-visible {outline:2px solid #176aca;outline-offset:2px}
+@media (max-width:540px) {
+  .period-requests form {grid-template-columns:1fr;padding:16px}
+  .period-requests h2 {padding:14px 16px}
+  .request-actions button {min-height:42px}
+}
