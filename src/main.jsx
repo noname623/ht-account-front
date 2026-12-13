@@ -1,3 +1,4 @@
+import PeriodRequests from './PeriodRequests.jsx';
 import React, {useEffect, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {UserManager} from 'oidc-client-ts';
@@ -329,6 +330,9 @@ function App({oidc, localLogin, initialToken, bootError}) {
         {createKinds.length > 0 && activeStaff.length > 0 && <button className="primary"
           onClick={() => openForm('period', null, createKinds)}>{createLabels[kind]}</button>}</header>
       {!modal && showError}
+      {['sickLeave','absence'].includes(kind) && (session.canRequest(kind) || session.canSign) &&
+        <PeriodRequests key={kind} kind={kind} token={token} submit={session.canRequest(kind)} review={session.canSign}
+          revision={revision} refresh={() => refresh(value => value + 1)}/>}
       {page === 'employees' && <div className="filters">
         <input aria-label="Поиск сотрудников" placeholder="ФИО сотрудника" value={filter.query}
           onChange={event => setFilter({...filter, query: event.target.value})}/>

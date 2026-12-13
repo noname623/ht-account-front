@@ -38,6 +38,7 @@ export function createAccess(permissions, profile) {
     editEmployees,
     readPositions: editEmployees && can('hr_Position', 'read'),
     showEmployeeContacts: admin || hr,
+    canRequest: kind => manager || (kind === 'sickLeave' && roles.has('employee-resource-role')),
     canSign: admin || hr,
     canExportVacation: admin || hr || manager || roles.has('employee-resource-role'),
     canWritePeriod: kind => admin || (kind === 'vacation' ? hr : absence),
